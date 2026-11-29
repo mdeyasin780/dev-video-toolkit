@@ -35,6 +35,17 @@ python3 media_diff.py inventory-before.json inventory-after.json -o inventory-di
 
 The diff output contains a summary plus the full before/after records for changed assets. This makes it suitable for editor handoffs, review checklists, and automated pipeline decisions.
 
+## Proxy readiness analysis
+
+Use `media_proxy.py` to flag footage that may benefit from a proxy workflow. It uses explainable metadata thresholds: 1920 pixels on the long edge, 500 MB file size, or 50 Mbps bitrate by default. It does not transcode, overwrite, or upload media, and it never treats an audio-only asset as a proxy candidate.
+
+```bash
+python3 media_proxy.py footage-inventory.json -o proxy-review.json
+python3 media_proxy.py footage-inventory.json --min-long-edge 2560 --min-size-mb 1000 --min-bitrate-mbps 80
+```
+
+The JSON report includes the thresholds, counts, status for every asset, and reason codes such as `high_resolution`, `large_file`, and `high_bitrate`. Thresholds are recommendations rather than hardware-specific guarantees, so review them against the target editing system before transcoding.
+
 ## Markdown handoff report
 
 Turn an inventory into a concise report for a client, editor, or issue tracker:
@@ -62,7 +73,7 @@ python3 media_inspector.py clips/*.mov --csv > media-report.csv
 Run the same checks locally that GitHub Actions runs automatically on every push and pull request:
 
 ```bash
-python3 -m compileall -q media_inspector.py media_inventory.py media_report.py media_diff.py tests
+python3 -m compileall -q media_inspector.py media_inventory.py media_report.py media_diff.py media_proxy.py tests
 python3 -m unittest discover -s tests -v
 ```
 

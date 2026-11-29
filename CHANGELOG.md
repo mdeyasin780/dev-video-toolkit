@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-29
+
+- Added `media_proxy.py` to identify explainable proxy candidates from inventory metadata.
+- Added configurable resolution, file-size, and bitrate thresholds without changing source media.
+- Added unit tests, README usage, and source-backed research notes.
+
 ## 2026-11-28
 
 - Added `media_diff.py` to compare two inventory snapshots.
