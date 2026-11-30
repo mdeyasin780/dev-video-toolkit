@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-30
+
+- Added `media_timeline.py` to export inventory records as a minimal OTIO-compatible timeline.
+- Added external `file://` media references, sequential video clips, configurable frame rate, and filtering of unreadable records.
+- Added tests, documentation, and source-backed OpenTimelineIO research notes without bundling third-party code.
+
 ## 2026-11-29
 
 - Added `media_proxy.py` to identify explainable proxy candidates from inventory metadata.

@@ -46,6 +46,16 @@ python3 media_proxy.py footage-inventory.json --min-long-edge 2560 --min-size-mb
 
 The JSON report includes the thresholds, counts, status for every asset, and reason codes such as `high_resolution`, `large_file`, and `high_bitrate`. Thresholds are recommendations rather than hardware-specific guarantees, so review them against the target editing system before transcoding.
 
+## Timeline handoff
+
+Use `media_timeline.py` to export readable inventory records as a minimal OpenTimelineIO-compatible JSON timeline. The exporter creates one sequential video track, references source media with `file://` URLs, preserves durations, and skips unreadable records. It does not copy media or require the OpenTimelineIO package.
+
+```bash
+python3 media_timeline.py footage-inventory.json --name "Monday Rushes" --rate 24 -o rushes.otio
+```
+
+The output is intended as an interchange starting point. Validate it in the target editor or OTIO adapter before using it in a production conform, especially when the project contains multiple tracks, speed changes, transitions, or timecode.
+
 ## Markdown handoff report
 
 Turn an inventory into a concise report for a client, editor, or issue tracker:
@@ -73,7 +83,7 @@ python3 media_inspector.py clips/*.mov --csv > media-report.csv
 Run the same checks locally that GitHub Actions runs automatically on every push and pull request:
 
 ```bash
-python3 -m compileall -q media_inspector.py media_inventory.py media_report.py media_diff.py media_proxy.py tests
+python3 -m compileall -q media_inspector.py media_inventory.py media_report.py media_diff.py media_proxy.py media_timeline.py tests
 python3 -m unittest discover -s tests -v
 ```
 
