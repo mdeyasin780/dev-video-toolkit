@@ -56,6 +56,17 @@ python3 media_timeline.py footage-inventory.json --name "Monday Rushes" --rate 2
 
 The output is intended as an interchange starting point. Validate it in the target editor or OTIO adapter before using it in a production conform, especially when the project contains multiple tracks, speed changes, transitions, or timecode.
 
+## Loudness compliance review
+
+Use `media_loudness.py` to review JSON measurements produced by FFmpeg's `loudnorm` filter. The report checks integrated loudness and true peak without changing the source media. Defaults are -16 LUFS with a one-LU tolerance and -1 dBTP maximum true peak; override them for the actual delivery specification.
+
+```bash
+python3 media_loudness.py loudnorm-measurements.json -o loudness-review.json
+python3 media_loudness.py loudnorm-measurements.json --target-lufs -14 --max-true-peak -1
+```
+
+The input is a JSON list with `file`, `input_i`/`measured_I`, and `input_tp`/`measured_TP` fields. Each asset receives `pass` or `review` plus reason codes, so missing measurements are not silently treated as compliant. This is an analysis report, not a substitute for the target platform's delivery specification.
+
 ## Markdown handoff report
 
 Turn an inventory into a concise report for a client, editor, or issue tracker:
@@ -83,7 +94,7 @@ python3 media_inspector.py clips/*.mov --csv > media-report.csv
 Run the same checks locally that GitHub Actions runs automatically on every push and pull request:
 
 ```bash
-python3 -m compileall -q media_inspector.py media_inventory.py media_report.py media_diff.py media_proxy.py media_timeline.py tests
+python3 -m compileall -q media_inspector.py media_inventory.py media_report.py media_diff.py media_proxy.py media_timeline.py media_loudness.py tests
 python3 -m unittest discover -s tests -v
 ```
 

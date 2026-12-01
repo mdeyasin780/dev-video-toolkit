@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-01
+
+- Added `media_loudness.py` for analysis-only loudness and true-peak compliance review.
+- Added configurable integrated loudness target, tolerance, and maximum true-peak thresholds.
+- Added tests, README usage, and official-source research notes without modifying source media.
+
 ## 2026-11-30
 
 - Added `media_timeline.py` to export inventory records as a minimal OTIO-compatible timeline.
