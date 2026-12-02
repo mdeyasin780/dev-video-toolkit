@@ -67,6 +67,16 @@ python3 media_loudness.py loudnorm-measurements.json --target-lufs -14 --max-tru
 
 The input is a JSON list with `file`, `input_i`/`measured_I`, and `input_tp`/`measured_TP` fields. Each asset receives `pass` or `review` plus reason codes, so missing measurements are not silently treated as compliant. This is an analysis report, not a substitute for the target platform's delivery specification.
 
+## Media integrity manifest
+
+Use `media_hash.py` to create a local SHA-256 manifest for an inventory. It reads each file incrementally, records its digest and current size, and reports missing or previously unreadable assets without uploading or modifying media.
+
+```bash
+python3 media_hash.py footage-inventory.json --base-dir . -o footage-sha256.json
+```
+
+This is useful after copying footage between drives or handing it to another editor. A matching hash supports integrity checking, but it is not a malware scan, cryptographic signature, or proof that media is safe; verify the manifest through a trusted workflow before relying on it.
+
 ## Markdown handoff report
 
 Turn an inventory into a concise report for a client, editor, or issue tracker:
@@ -94,7 +104,7 @@ python3 media_inspector.py clips/*.mov --csv > media-report.csv
 Run the same checks locally that GitHub Actions runs automatically on every push and pull request:
 
 ```bash
-python3 -m compileall -q media_inspector.py media_inventory.py media_report.py media_diff.py media_proxy.py media_timeline.py media_loudness.py tests
+python3 -m compileall -q media_inspector.py media_inventory.py media_report.py media_diff.py media_proxy.py media_timeline.py media_loudness.py media_hash.py tests
 python3 -m unittest discover -s tests -v
 ```
 

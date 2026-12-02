@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-02
+
+- Added `media_hash.py` to create incremental SHA-256 integrity manifests for inventory assets.
+- Added explicit missing and unreadable statuses, base-directory support, tests, and research documentation.
+
 ## 2026-12-01
 
 - Added `media_loudness.py` for analysis-only loudness and true-peak compliance review.
