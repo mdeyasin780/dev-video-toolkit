@@ -77,6 +77,16 @@ python3 media_hash.py footage-inventory.json --base-dir . -o footage-sha256.json
 
 This is useful after copying footage between drives or handing it to another editor. A matching hash supports integrity checking, but it is not a malware scan, cryptographic signature, or proof that media is safe; verify the manifest through a trusted workflow before relying on it.
 
+## Storyboard thumbnail plan
+
+Use `media_storyboard.py` to create a review plan with evenly spaced interior timestamps and explicit FFmpeg commands for each video asset. It does not execute FFmpeg or write thumbnails, so you can review the plan before choosing output names and storage locations.
+
+```bash
+python3 media_storyboard.py footage-inventory.json --count 6 --output-dir storyboard -o storyboard-plan.json
+```
+
+The plan skips unreadable and audio-only records and avoids the first and last frame, which are often less useful for a visual overview. Run the emitted commands only after checking the paths and output policy for the project.
+
 ## Markdown handoff report
 
 Turn an inventory into a concise report for a client, editor, or issue tracker:
@@ -104,7 +114,7 @@ python3 media_inspector.py clips/*.mov --csv > media-report.csv
 Run the same checks locally that GitHub Actions runs automatically on every push and pull request:
 
 ```bash
-python3 -m compileall -q media_inspector.py media_inventory.py media_report.py media_diff.py media_proxy.py media_timeline.py media_loudness.py media_hash.py tests
+python3 -m compileall -q media_inspector.py media_inventory.py media_report.py media_diff.py media_proxy.py media_timeline.py media_loudness.py media_hash.py media_storyboard.py tests
 python3 -m unittest discover -s tests -v
 ```
 

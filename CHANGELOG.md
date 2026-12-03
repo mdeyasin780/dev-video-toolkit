@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-03
+
+- Added `media_storyboard.py` to plan representative interior thumbnail timestamps.
+- Added explicit FFmpeg extraction commands without executing or overwriting source media.
+- Added tests, README usage, and official-source storyboard research notes.
+
 ## 2026-12-02
 
 - Added `media_hash.py` to create incremental SHA-256 integrity manifests for inventory assets.
