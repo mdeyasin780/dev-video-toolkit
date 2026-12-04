@@ -77,6 +77,14 @@ python3 media_hash.py footage-inventory.json --base-dir . -o footage-sha256.json
 
 This is useful after copying footage between drives or handing it to another editor. A matching hash supports integrity checking, but it is not a malware scan, cryptographic signature, or proof that media is safe; verify the manifest through a trusted workflow before relying on it.
 
+Verify a copied folder against the manifest without modifying any media:
+
+```bash
+python3 media_verify.py footage-sha256.json --base-dir /path/to/copied-footage -o verification.json
+```
+
+The result distinguishes `match`, `mismatch`, `missing`, `unreadable`, and `invalid_manifest`. A mismatch means the bytes differ from the recorded manifest; it is not a security verdict.
+
 ## Storyboard thumbnail plan
 
 Use `media_storyboard.py` to create a review plan with evenly spaced interior timestamps and explicit FFmpeg commands for each video asset. It does not execute FFmpeg or write thumbnails, so you can review the plan before choosing output names and storage locations.
@@ -114,7 +122,7 @@ python3 media_inspector.py clips/*.mov --csv > media-report.csv
 Run the same checks locally that GitHub Actions runs automatically on every push and pull request:
 
 ```bash
-python3 -m compileall -q media_inspector.py media_inventory.py media_report.py media_diff.py media_proxy.py media_timeline.py media_loudness.py media_hash.py media_storyboard.py tests
+python3 -m compileall -q media_inspector.py media_inventory.py media_report.py media_diff.py media_proxy.py media_timeline.py media_loudness.py media_hash.py media_verify.py media_storyboard.py tests
 python3 -m unittest discover -s tests -v
 ```
 

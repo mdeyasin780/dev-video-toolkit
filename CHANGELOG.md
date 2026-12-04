@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-04
+
+- Added `media_verify.py` to verify copied media against SHA-256 manifests.
+- Added match, mismatch, missing, unreadable, and invalid-manifest statuses with tests and research documentation.
+
 ## 2026-12-03
 
 - Added `media_storyboard.py` to plan representative interior thumbnail timestamps.
