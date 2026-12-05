@@ -85,6 +85,16 @@ python3 media_verify.py footage-sha256.json --base-dir /path/to/copied-footage -
 
 The result distinguishes `match`, `mismatch`, `missing`, `unreadable`, and `invalid_manifest`. A mismatch means the bytes differ from the recorded manifest; it is not a security verdict.
 
+## Media quality gate
+
+Use `media_gate.py` as a deterministic preflight or CI gate over an inventory. It checks minimum duration, dimensions, audio presence, and inventory errors without changing source media. It prints a JSON report and returns exit code `1` when any asset fails, which lets GitHub Actions or another shell pipeline stop on bad inputs.
+
+```bash
+python3 media_gate.py footage-inventory.json --min-duration 1 --min-width 1920 --min-height 1080 --require-audio -o quality-report.json
+```
+
+Rules default to zero/no minimum, so teams can adopt only the checks required by a delivery specification. A missing duration is always reported as a failure; review the report before relaxing rules for unusual source formats.
+
 ## Storyboard thumbnail plan
 
 Use `media_storyboard.py` to create a review plan with evenly spaced interior timestamps and explicit FFmpeg commands for each video asset. It does not execute FFmpeg or write thumbnails, so you can review the plan before choosing output names and storage locations.
@@ -122,7 +132,7 @@ python3 media_inspector.py clips/*.mov --csv > media-report.csv
 Run the same checks locally that GitHub Actions runs automatically on every push and pull request:
 
 ```bash
-python3 -m compileall -q media_inspector.py media_inventory.py media_report.py media_diff.py media_proxy.py media_timeline.py media_loudness.py media_hash.py media_verify.py media_storyboard.py tests
+python3 -m compileall -q media_inspector.py media_inventory.py media_report.py media_diff.py media_proxy.py media_timeline.py media_loudness.py media_hash.py media_verify.py media_storyboard.py media_gate.py tests
 python3 -m unittest discover -s tests -v
 ```
 

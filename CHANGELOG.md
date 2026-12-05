@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-05
+
+- Added `media_gate.py` for dependency-free media quality gates over inventory JSON.
+- Added configurable duration, resolution, audio-presence, and inventory-error checks with CI-friendly exit codes, tests, and official-source research documentation.
+
 ## 2026-12-04
 
 - Added `media_verify.py` to verify copied media against SHA-256 manifests.
